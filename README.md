@@ -15,7 +15,7 @@
   <a href="https://reichenbach1854-hash.github.io/CUE-Mem/"><img src="https://img.shields.io/badge/🌐_Online_Demo-Explore-2563EB?style=flat-square" alt="Online demo"></a>
   <a href="https://huggingface.co/datasets/Kkryptonite/CUE-Mem"><img src="https://img.shields.io/badge/🤗_Hugging_Face-Dataset-FFCC4D?style=flat-square" alt="Dataset on Hugging Face"></a>
   <a href="#getting-started"><img src="https://img.shields.io/badge/🚀_Quick_Start-Code-16A085?style=flat-square" alt="Quick start"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/arXiv-Coming_Soon-888888?style=flat-square" alt="arXiv link coming soon"></a>
+  <a href="https://arxiv.org/abs/2609.32574"><img src="https://img.shields.io/badge/arXiv-2609.32574-B31B1B?style=flat-square" alt="arXiv:2609.32574"></a>
 </p>
 
 <p align="center">
@@ -228,7 +228,10 @@ Open http://127.0.0.1:8765. Participant submissions are saved to `workdir/human-
   title = {CUE-Mem: Benchmarking Long-Term User Memory via Implicit Cues in Multimodal Conversations},
   author = {Hu, Yulin and Zhao, Yanyan and Long, Zimo and Fu, Xing and Ji, Mengtong and Zhao, Weixiang and Hou, Yutai and Wang, Qianchao and Tu, Dandan},
   year = {2026},
-  url = {https://github.com/yulinlp/CUE-MEM}
+  eprint = {2609.32574},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2609.32574}
 }
 ```
 
