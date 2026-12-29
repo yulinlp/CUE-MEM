@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,12 +8,12 @@
       content="CUE-Mem benchmark data construction pipeline demo"
     />
     <title>CUE-Mem · Benchmark Data Construction</title>
-    <link rel="stylesheet" href="./static/style.css?v=github-pages-1" />
+    <link rel="stylesheet" href="./static/style.css?v=english-review-1" />
   </head>
   <body>
     <div class="site-shell">
       <header class="hero">
-        <nav class="topbar" aria-label="主导航">
+        <nav class="topbar" aria-label="Main navigation">
           <a class="brand" href="./index.html">
             <span class="brand-mark">C</span>
             <span>
@@ -21,35 +21,31 @@
               <small>BENCHMARK LAB</small>
             </span>
           </a>
-          <button id="language-toggle" class="language-toggle" type="button" aria-label="切换语言">EN</button>
         </nav>
 
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow" data-i18n="benchmarkEyebrow">MULTIMODAL MEMORY BENCHMARK</p>
+            <p class="eyebrow">MULTIMODAL MEMORY BENCHMARK</p>
             <h1>CUE-Mem</h1>
-            <p class="benchmark-intro" data-i18n="benchmarkIntro">
-              现有长期记忆评测多数只关注文本或显式多模态信息，对用户消息中反复出现的隐式线索关注不足：<br />
-              <span class="benchmark-intro-list">1、图片背景、边缘<br />2、语音消息的背景音</span><br />
-              本研究构建 CUE-Mem Benchmark，旨在评估多模态智能体从隐式线索中检索并应用长期用户记忆的能力。
-            </p>
+            <p class="benchmark-intro">Most existing long-term memory evaluations focus on text or explicit multimodal information, paying limited attention to implicit cues that recur in user messages:<br /><span class="benchmark-intro-list">1. Image backgrounds and peripheral details<br />2. Background sounds in voice messages</span><br />CUE-Mem is designed to evaluate whether multimodal agents can retrieve and apply long-term user memory from such implicit cues.</p>
+            <p class="presentation-note">Examples are presented in English translation. Voice messages are shown as transcripts; reported results use the original benchmark.</p>
             <div class="benchmark-stats" aria-label="Benchmark statistics">
-              <div class="benchmark-stat"><strong>20</strong><span data-i18n="users">users</span></div>
-              <div class="benchmark-stat"><strong>2,674</strong><span data-i18n="qaPairs">QA pairs</span></div>
-              <div class="benchmark-stat"><strong>648</strong><span data-i18n="sessions">sessions</span></div>
-              <div class="benchmark-stat"><strong>5,798</strong><span data-i18n="dialogueTurns">dialogue turns</span></div>
-              <div class="benchmark-stat"><strong>496</strong><span data-i18n="images">images</span></div>
-              <div class="benchmark-stat"><strong>2,228</strong><span data-i18n="audioClips">audio clips</span></div>
+              <div class="benchmark-stat"><strong>20</strong><span>users</span></div>
+              <div class="benchmark-stat"><strong>2,674</strong><span>QA pairs</span></div>
+              <div class="benchmark-stat"><strong>648</strong><span>sessions</span></div>
+              <div class="benchmark-stat"><strong>5,798</strong><span>dialogue turns</span></div>
+              <div class="benchmark-stat"><strong>496</strong><span>images</span></div>
+              <div class="benchmark-stat"><strong>2,228</strong><span>audio clips</span></div>
             </div>
             <div class="resource-links" id="review-resources" aria-label="Project resources">
-              <span class="resource-link is-placeholder" data-i18n="paperSoon">Paper · coming soon</span>
+              <span class="resource-link is-placeholder">Paper · coming soon</span>
               <a class="resource-link" data-review-resource="code" href="https://anonymous.4open.science/r/CUE-MEM-925B/" target="_self" rel="noopener noreferrer">GitHub ↗</a>
               <a class="resource-link" data-review-resource="dataset" href="https://huggingface.co/datasets/cue-mem-review-2027/CUE-Mem-anonymous" target="_self" rel="noopener noreferrer">Hugging Face ↗</a>
             </div>
             <div class="page-nav" id="page-nav" role="navigation" aria-label="Demo sections">
-              <a href="#construction" data-page="construction" data-i18n="navConstruction">01 · Data construction</a>
-              <a href="#qa" data-page="qa" data-i18n="navQa">02 · QA cases</a>
-              <a href="#results" data-page="results" data-i18n="navResults">03 · Results</a>
+              <a href="#construction" data-page="construction">01 · Data construction</a>
+              <a href="#qa" data-page="qa">02 · QA cases</a>
+              <a href="#results" data-page="results">03 · Results</a>
             </div>
           </div>
 
@@ -60,8 +56,8 @@
         <div class="demo-page" data-page-view="construction">
         <section class="intro-section">
           <div class="section-heading">
-            <p class="eyebrow" data-i18n="dataConstruction">DATA CONSTRUCTION</p>
-            <h2 data-i18n="constructionTitle">Benchmark data<br /><span>construction process</span></h2>
+            <p class="eyebrow">DATA CONSTRUCTION</p>
+            <h2>Benchmark data<br /><span>construction process</span></h2>
           </div>
           <div class="hero-pipeline" aria-label="Construction stages">
             <div class="pipeline-node"><span>01</span><strong>Profile</strong><small>preferences</small></div>
@@ -73,11 +69,11 @@
             <div class="pipeline-node"><span>04</span><strong>Artifact</strong><small>history</small></div>
           </div>
           <p class="section-description">
-            <span data-i18n="constructionDescription">Two representative cases illustrate how profile-level preferences are transformed into structured events and multimodal history.<br />Select a case, then use the step controls to reveal the construction sequence.</span>
+            <span>Two representative cases illustrate how profile-level preferences are transformed into structured events and multimodal history.<br />Select a case, then use the step controls to reveal the construction sequence.</span>
           </p>
         </section>
 
-        <section class="case-switcher" aria-label="构造案例">
+        <section class="case-switcher" aria-label="Construction cases">
           <div id="case-tabs" class="case-tabs" role="tablist"></div>
           <div id="case-summary" class="case-summary"></div>
         </section>
@@ -90,24 +86,24 @@
             </div>
             <div class="flow-actions">
               <button id="play-button" class="button button-primary" type="button">
-                <span class="button-icon">▶</span> <span data-i18n="playFlow">播放构造流程</span>
+                <span class="button-icon">▶</span> <span>Play construction flow</span>
               </button>
               <button id="next-button" class="button button-ghost" type="button">
-                <span data-i18n="nextStep">下一步</span> <span class="button-icon">→</span>
+                <span>Next</span> <span class="button-icon">→</span>
               </button>
               <button id="reset-button" class="button button-quiet" type="button">
-                <span data-i18n="reset">重置</span>
+                <span>Reset</span>
               </button>
             </div>
           </div>
 
           <div class="progress-row">
             <div class="progress-track"><span id="progress-bar"></span></div>
-            <span id="progress-label">准备播放</span>
+            <span id="progress-label">Ready</span>
           </div>
 
           <div id="flow-canvas" class="flow-canvas">
-            <div class="loading-state" data-i18n="caseLoading">正在读取构造案例…</div>
+            <div class="loading-state">Loading construction case…</div>
           </div>
         </section>
         </div>
@@ -116,17 +112,15 @@
         <section class="qa-section" aria-labelledby="qa-section-title">
           <div class="qa-section-heading">
             <div>
-              <p class="eyebrow" data-i18n="qaExamples">QA EXAMPLES</p>
-              <h2 id="qa-section-title" data-i18n="qaTitle">Four evaluation settings</h2>
+              <p class="eyebrow">QA EXAMPLES</p>
+              <h2 id="qa-section-title">Four evaluation settings</h2>
             </div>
             <p>
-              <span data-i18n="qaDescription">Each example presents the question and retrieved memory clues first.
-              Expand the answer panel to reveal the gold answer and the preference
-              being evaluated.</span>
+              <span>Each example presents the question and retrieved memory clues first. Expand the answer panel to reveal the gold answer and the preference being evaluated.</span>
             </p>
           </div>
           <div id="qa-grid" class="qa-grid">
-            <div class="loading-state" data-i18n="qaLoading">正在读取 QA 案例…</div>
+            <div class="loading-state">Loading QA cases…</div>
           </div>
         </section>
         </div>
@@ -135,13 +129,13 @@
         <section class="results-section" aria-labelledby="results-section-title">
           <div class="results-heading">
             <div>
-              <p class="eyebrow" data-i18n="experimentalResults">EXPERIMENTAL RESULTS · DEMO V3</p>
-              <h2 id="results-section-title" data-i18n="resultsTitle">Three research questions</h2>
+              <p class="eyebrow">EXPERIMENTAL RESULTS · DEMO V3</p>
+              <h2 id="results-section-title">Three research questions</h2>
             </div>
           </div>
           <div id="results-tabs" class="results-tabs" role="tablist" aria-label="Research questions"></div>
           <div id="results-panel" class="results-panel" aria-live="polite">
-            <div class="loading-state" data-i18n="resultLoading">正在读取实验结果…</div>
+            <div class="loading-state">Loading experiment results…</div>
           </div>
         </section>
 
@@ -161,12 +155,12 @@
 
       <footer class="footer">
         <span>CUE-Mem Benchmark</span>
-        <span>Local research demo · no external API required</span>
+        <span>Anonymous review materials · English presentation</span>
       </footer>
     </div>
 
     <script src="./static/review-resources.js" defer></script>
-    <script src="./static/demo-data.js" defer></script>
-    <script src="./static/app.js?v=anonymous-review-2" defer></script>
+    <script src="./static/demo-data.js?v=english-review-1" defer></script>
+    <script src="./static/app.js?v=english-review-1" defer></script>
   </body>
 </html>

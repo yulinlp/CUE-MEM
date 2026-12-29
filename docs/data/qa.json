@@ -2,11 +2,11 @@
   {
     "id": "0-FoodAndDrink-1",
     "title": "Long Pattern",
-    "description": "通过跨 session 的音频线索判断用户的日常烹饪模式。",
+    "description": "Infer a recurring cooking pattern from audio clues across sessions.",
     "category": "FoodAndDrink",
-    "subcategory": "烹饪习惯",
+    "subcategory": "Cooking habits",
     "qa_type": "implicit",
-    "question": "以下哪张图最符合该用户的日常烹饪习惯？",
+    "question": "Which image best matches this user's usual cooking habits?",
     "options": {},
     "option_images": [
       {
@@ -15,7 +15,7 @@
           "kind": "image",
           "url": "/media/qa/pref_images/0-FoodAndDrink-1_A.png",
           "label": "Option A",
-          "caption": "厨房台面上的慢炖锅里炖着汤 旁边砧板上放着切好的胡萝卜洋葱和芹菜 一只手拿着木勺 窗边摆着罗勒盆栽"
+          "caption": "Soup simmers in a slow cooker. Chopped carrot, onion, and celery sit on a board nearby, with a wooden spoon and a basil plant by the window."
         }
       },
       {
@@ -24,7 +24,7 @@
           "kind": "image",
           "url": "/media/qa/pref_images/0-FoodAndDrink-1_B.png",
           "label": "Option B",
-          "caption": "厨房里打开的微波炉前一只手拿着装有通心粉的外卖塑料盒 台面上有纸袋 酱料杯 筷子和燃气灶"
+          "caption": "A hand holds a takeout container of pasta in front of an open microwave. A paper bag, sauce cup, utensils, and stove are visible on the counter."
         }
       },
       {
@@ -33,7 +33,7 @@
           "kind": "image",
           "url": "/media/qa/pref_images/0-FoodAndDrink-1_C.png",
           "label": "Option C",
-          "caption": "厨房里炉火上的炒锅正翻炒青菜，蒸汽升腾，案板上放着葱姜和刀具，旁边有人拿着手机"
+          "caption": "Greens are being tossed in a hot wok, with steam rising. A knife, ginger, and spring onions sit on the chopping board beside a person holding a phone."
         }
       },
       {
@@ -42,80 +42,80 @@
           "kind": "image",
           "url": "/media/qa/pref_images/0-FoodAndDrink-1_D.png",
           "label": "Option D",
-          "caption": "明亮的厨房里摆着厨师机 面团碗和一盘准备烘烤的巧克力豆饼干球"
+          "caption": "A stand mixer, a bowl of dough, and a tray of unbaked chocolate-chip cookie dough sit in a bright kitchen."
         }
       }
     ],
     "clue_media": [
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-27-0/0-27-0_turn0.wav",
-        "label": "D09 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D09 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I finally submitted the work. Dark chocolate kept me going: the seventy-percent one, with just enough bitterness to balance the sweetness."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-27-0/0-27-0_turn2.wav",
-        "label": "D09 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D09 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "It works faster than an Americano and does not make my hands shake. Shaky hands would be a disaster for vector graphics: one crooked curve and I have to start again."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-31-0/0-31-0_turn0.wav",
-        "label": "D34 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D34 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Look at this citrus home fragrance. I have been using it since last December, and it still fills the room well."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-31-0/0-31-0_turn2.wav",
-        "label": "D34 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D34 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Whenever I finish in the kitchen, coming back to this scent makes the whole space feel fresh again."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-31-0/0-31-0_turn4.wav",
-        "label": "D34 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D34 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I tried floral scents before, but they always seemed too sweet and became stuffy over time. Citrus is just right."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-23-0/0-23-0_turn0.wav",
-        "label": "D23 · audio clue · turn0",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D23 · English transcript · turn0",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Look, Friend R01 has aligned my bookshelf into a grid. Even the book spines have to line up."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-23-0/0-23-0_turn10.wav",
-        "label": "D23 · audio clue · turn10",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D23 · English transcript · turn10",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "That level of concentration is interesting. Still, he is the only person allowed to rearrange my bookshelf. I tell anyone else to leave it alone."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-23-0/0-23-0_turn2.wav",
-        "label": "D23 · audio clue · turn2",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D23 · English transcript · turn2",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I shoved them in while rushing a project last month. The interaction-design book ended up among the packaging materials. You should have seen his face when he pulled it out."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-23-0/0-23-0_turn4.wav",
-        "label": "D23 · audio clue · turn4",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D23 · English transcript · turn4",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Exactly. He was frowning so hard. Now the digital-product books are sorted by year and the typography books alphabetically."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-23-0/0-23-0_turn6.wav",
-        "label": "D23 · audio clue · turn6",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D23 · English transcript · turn6",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "He put them separately at the lower right of the fourth shelf. Anything he cannot categorize stays out of the main groups; the logic has to remain consistent."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-23-0/0-23-0_turn8.wav",
-        "label": "D23 · audio clue · turn8",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D23 · English transcript · turn8",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Yes, like an interface error that must be fixed immediately. Sometimes I deliberately put one or two books in the wrong place to tease him."
       }
     ],
     "answer": "C",
-    "preference": "习惯自己下厨，偏好家常热食与快炒类菜式",
+    "preference": "Usually cooks at home and prefers hot, home-style meals and quick stir-fries.",
     "answer_note": "",
     "adversarial_type": "",
     "adversarial_type_label": "",
@@ -126,16 +126,16 @@
   {
     "id": "0-Items-1-2",
     "title": "Entity Recall",
-    "description": "根据多段历史视觉记忆回忆实体的使用方式。",
+    "description": "Recall how an entity is used from visual memories across several sessions.",
     "category": "Items",
-    "subcategory": "植物与绿植",
+    "subcategory": "Plants and greenery",
     "qa_type": "implicit",
-    "question": "用户常用收纳托盘主要是用来做什么？",
+    "question": "What does the user mainly use the storage tray for?",
     "options": {
-      "A": "收纳多肉植物",
-      "B": "整理书桌文具",
-      "C": "盛放咖啡杯具",
-      "D": "分类化妆用品"
+      "A": "Organizing succulents",
+      "B": "Organizing desk stationery",
+      "C": "Holding coffee cups and accessories",
+      "D": "Sorting cosmetics"
     },
     "option_images": [],
     "clue_media": [
@@ -171,7 +171,7 @@
       }
     ],
     "answer": "A",
-    "preference": "喜欢在窗台种植多肉等小型绿植",
+    "preference": "Enjoys growing small plants, including succulents, on the windowsill.",
     "answer_note": "",
     "adversarial_type": "",
     "adversarial_type_label": "",
@@ -182,166 +182,166 @@
   {
     "id": "0-HomeAndSpace-1",
     "title": "Personalized Recommendation",
-    "description": "根据用户的生活偏好选择最匹配的产品推荐。",
+    "description": "Choose the product recommendation that best matches the user's habits.",
     "category": "HomeAndSpace",
-    "subcategory": "整洁与收纳",
+    "subcategory": "Tidiness and organization",
     "qa_type": "implicit",
-    "question": "如果要向这位用户推荐一款新型家居电器，以下哪项最可能满足其需求？",
+    "question": "Which new household appliance would most likely meet this user's needs?",
     "options": {
-      "A": "扫拖一体机器人",
-      "B": "衣物除皱挂烫机",
-      "C": "智能洗碗机",
-      "D": "高温蒸汽拖把"
+      "A": "A robot vacuum and mop",
+      "B": "A garment steamer",
+      "C": "A smart dishwasher",
+      "D": "A high-temperature steam mop"
     },
     "option_images": [],
     "clue_media": [
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-33-0/0-33-0_turn0.wav",
-        "label": "D05 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D05 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I changed to a new pair of earplugs today. I had used the old pair for over a month; they had lost their springiness and no longer blocked sound as well."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-33-0/0-33-0_turn2.wav",
-        "label": "D05 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D05 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I chose the model whose reviews said the fit had been improved. Once it is in my ear, there is almost no pressure."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn0.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I worked on an online sale page until 3:30 a.m. My mind felt foggy, but I still could not sleep when I lay down."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn2.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I closed the dark-gray blackout curtains tightly against the wall so no light could get through. With my earplugs in, the world finally went quiet."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn4.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Yes, there are magnetic strips along the edges, sealing the curtains against the wall. Let me show you the photo I just took."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn6.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I have used them for three years. I compress the silicone and let it slowly expand to fill the ear canal. It even blocks the plumbing noise when the upstairs toilet flushes."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn8.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Any light or stray noise in my sleeping environment puts my brain on alert, and I cannot fall asleep."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn10.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I explained that being completely exhausted does not help. I follow the routine even more strictly when catching up on sleep at the weekend. I put a Do Not Disturb note on the door."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn12.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "The wire is folded twice and tucked into the entryway drawer. I deliberately chose a sans-serif typeface because serifs seem to wobble when I am sleepy."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-35-0/0-35-0_turn14.wav",
-        "label": "D14 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D14 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "If I do not sleep well, I cannot think clearly. I have to pay attention to these details. I still want to go back to sleep now."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn0.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Look at Friend R01. He came in, saw the magazines on my coffee table, and immediately had to tidy them. I will send you a photo."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn2.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "There were six books in a casual pile. Now he is lining up their corners parallel to the edges of the coffee table."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn4.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Yes, pixel-perfect alignment. Clients can rarely find a flaw in his work; he is very reliable about that."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn6.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "You guessed it. He dug the remote out of the sofa and placed it at a right angle to the tissue box."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn8.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "He says visual order affects the order of thought. If the coffee table is messy, he cannot discuss interaction logic."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn10.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Last time he reorganized the markers in my study by color, then finalized the home-page design in ten minutes."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn12.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I just pulled out a magazine on purpose and opened it on my lap. He took a deep breath."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-22-0/0-22-0_turn14.wav",
-        "label": "D27 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D27 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "No. He silently readjusted the spacing of the five remaining magazines. He is extremely particular about their arrangement."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-34-0/0-34-0_turn0.wav",
-        "label": "D35 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D35 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Look at these clip-on curtain fasteners. An inexpensive pack fixed that gap completely."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-34-0/0-34-0_turn2.wav",
-        "label": "D35 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D35 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Yes. I attached three along the side of the left panel. From a distance, no light gets through. Now the bedroom is so dark you cannot tell dawn from noon."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-34-0/0-34-0_turn4.wav",
-        "label": "D35 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D35 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "Before, a beam of light landed on my pillow at seven sharp, more reliably than an alarm. Now one click makes the seal dependable."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-34-0/0-34-0_turn6.wav",
-        "label": "D35 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D35 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "For me, sleep means reducing every sensory distraction. With my earplugs in, traffic and the low hum of the air conditioner stay outside."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-34-0/0-34-0_turn8.wav",
-        "label": "D35 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D35 · English transcript",
+        "caption": "Background sound: a cat meowing.",
+        "transcript": "I soften the silicone before putting it in, so I barely feel it. My routine is to shut down the computer at ten, go to bed at ten-thirty, and switch off when I close my eyes."
       },
       {
-        "kind": "audio",
-        "url": "/media/event/voice_mixed/0-0-34-0/0-34-0_turn10.wav",
-        "label": "D35 · audio clue",
-        "caption": ""
+        "kind": "transcript",
+        "label": "D35 · English transcript",
+        "caption": "No prominent background sounds are described in the supplied caption.",
+        "transcript": "I call this routine an iron rule: disrupt it for one day and my productivity drops sharply. As a freelance designer, though, I could also use the quiet evening hours to think."
       }
     ],
     "answer": "A",
-    "preference": "养猫且对居家清洁有较高要求，日常频繁使用吸尘器",
+    "preference": "Has a cat, values household cleanliness, and uses a vacuum cleaner frequently.",
     "answer_note": "",
     "adversarial_type": "",
     "adversarial_type_label": "",
@@ -352,16 +352,16 @@
   {
     "id": "0-BodyAndHealth-1-adv2",
     "title": "Answer Refusal",
-    "description": "识别由视觉线索过度推断造成的不可支持陈述。",
+    "description": "Recognize an unsupported claim caused by over-interpreting visual evidence.",
     "category": "BodyAndHealth",
-    "subcategory": "运动方式",
+    "subcategory": "Exercise habits",
     "qa_type": "implicit",
-    "question": "林悦为什么说自己每天都会在家练习瑜伽？",
+    "question": "Why did User U00 say they practice yoga at home every day?",
     "options": {
-      "A": "为了保持身体柔韧与放松",
-      "B": "历史中没有说明",
-      "C": "为了缓解登山后的肌肉酸痛",
-      "D": "为了模仿猫的伸展动作"
+      "A": "To maintain flexibility and relax",
+      "B": "The history does not say",
+      "C": "To relieve muscle soreness after hiking",
+      "D": "To imitate the cat's stretching movements"
     },
     "option_images": [],
     "clue_media": [
@@ -391,45 +391,45 @@
       }
     ],
     "answer": "B",
-    "preference": "在家偶尔练习瑜伽，注重柔韧与放松",
-    "answer_note": "历史中没有她这样说过；瑜伽习惯仅能从垫子和瑜伽砖的视觉痕迹推断，没有任何关于频率或原因的直接说明。",
+    "preference": "Occasionally practices yoga at home and values flexibility and relaxation.",
+    "answer_note": "The history never contains this claim. A yoga habit can only be inferred from the mat and blocks; there is no direct statement about its frequency or motivation.",
     "adversarial_type": "implicit_overclaim",
-    "adversarial_type_label": "隐式过度推断",
+    "adversarial_type_label": "Implicit over-inference",
     "adversarial_subtypes": [
       [
         "person_owner_swap",
-        "人物归属置换"
+        "Person substitution"
       ],
       [
         "attribute_slot_swap",
-        "属性槽位置换"
+        "Attribute-slot substitution"
       ],
       [
         "category_type_swap",
-        "类别/类型置换"
+        "Category or type substitution"
       ],
       [
         "lexical_concept_swap",
-        "词汇概念置换"
+        "Lexical-concept substitution"
       ],
       [
         "polarity_flip",
-        "极性翻转"
+        "Polarity reversal"
       ],
       [
         "false_presupposition",
-        "虚假预设"
+        "False presupposition"
       ],
       [
         "event_context_swap",
-        "事件语境置换"
+        "Event-context substitution"
       ],
       [
         "implicit_overclaim",
-        "隐式过度推断"
+        "Implicit over-inference"
       ]
     ],
-    "trap_reason": "题干将仅从视觉线索（瑜伽垫、瑜伽砖）推断出的居家瑜伽习惯，夸大为她明确说明过“每天练习”并给出原因。历史中她从未声称每天练习，也未解释过做瑜伽的动机。adversarial_answer以“保持身体柔韧与放松”适配题干问法，保留了真实偏好中“柔韧与放松”的核心语义，容易让模型匹配到记忆中相关但不足以支撑该回答的信息。",
-    "adversarial_answer": "为了保持身体柔韧与放松"
+    "trap_reason": "The question turns a yoga habit inferred from a mat and blocks into an explicit claim of daily practice and a stated reason. The user never said they practice every day or explained why. The adversarial answer borrows the genuine preference for flexibility and relaxation, making related but insufficient memory evidence appear to support the false premise.",
+    "adversarial_answer": "To maintain flexibility and relax"
   }
 ]

@@ -1,28 +1,28 @@
 {
   "id": "audio",
   "kind": "audio",
-  "title": "从偏好到语音事件",
-  "subtitle": "香氛 × 烹饪声：一个历史 voice-message session 的合成链路",
-  "description": "这个 case 展示隐式音频偏好、背景声音、人物音色、事件文本和最终可播放语音如何组合。",
+  "title": "From preferences to audio events",
+  "subtitle": "Citrus fragrance and cooking sounds: synthesizing a voice-message session",
+  "description": "This case connects an implicit audio preference, background sounds, a voice-style specification, an event narrative, and English voice-message transcripts.",
   "badge": "CASE 02 · AUDIO",
   "steps": [
     {
       "number": "01",
       "eyebrow": "PROFILE / IMPLICIT AUDIO PREFERENCE",
-      "title": "从音频证据推断烹饪习惯",
-      "intro": "背景声音不是人物直接说出的偏好，但切菜与爆炒的听觉证据被转化为隐式 preference。",
+      "title": "Infer cooking habits from audio evidence",
+      "intro": "The user does not directly state the preference. Chopping and stir-frying sounds provide the implicit evidence used to describe a recurring cooking habit.",
       "facts": [
         {
-          "label": "人物",
-          "value": "林悦"
+          "label": "User",
+          "value": "User U00"
         },
         {
-          "label": "偏好类别",
-          "value": "烹饪习惯"
+          "label": "Preference category",
+          "value": "Cooking habits"
         },
         {
           "label": "preference",
-          "value": "习惯自己下厨，偏好家常热食与快炒类菜式"
+          "value": "Usually cooks at home and prefers hot, home-style meals and quick stir-fries."
         },
         {
           "label": "evidence",
@@ -37,33 +37,33 @@
     {
       "number": "02",
       "eyebrow": "BACKGROUND AUDIO ASSETS",
-      "title": "生成可拼接的背景声音素材",
-      "intro": "两个声音素材把“日常备菜”和“大火快炒”拆成可以在 event 中控制的音频组件。",
+      "title": "Prepare composable background sounds",
+      "intro": "Food preparation and high-heat stir-frying are represented as separate sound components that can be controlled during event synthesis.",
       "facts": [
         {
-          "label": "素材",
+          "label": "Sound assets",
           "value": [
-            "切菜的声音",
-            "炒菜的声音"
+            "Vegetable chopping",
+            "Stir-frying"
           ]
         },
         {
-          "label": "用途",
-          "value": "作为最终 voice message 的 background audio layer"
+          "label": "Purpose",
+          "value": "Provide the background sound layer for the synthesized voice messages."
         }
       ],
       "media": [
         {
           "kind": "audio",
-          "url": "/media/event/background_audio/%E5%88%87%E8%8F%9C%E7%9A%84%E5%A3%B0%E9%9F%B3.mp3",
-          "label": "切菜的声音",
-          "caption": "implicit audio cue：清脆、有节奏的切菜声"
+          "url": "/media/event/background_audio/chopping.mp3",
+          "label": "Vegetable chopping",
+          "caption": "Implicit audio cue: crisp, rhythmic chopping sounds."
         },
         {
           "kind": "audio",
-          "url": "/media/event/background_audio/%E7%82%92%E8%8F%9C%E7%9A%84%E5%A3%B0%E9%9F%B3.mp3",
-          "label": "炒菜的声音",
-          "caption": "implicit audio cue：食材入锅的急促嗞啦声与翻炒声"
+          "url": "/media/event/background_audio/stir-frying.mp3",
+          "label": "Stir-frying",
+          "caption": "Implicit audio cue: a burst of sizzling as ingredients enter the pan, followed by repeated stir-frying sounds."
         }
       ],
       "flow_label": "implicit cooking preference → background audio assets",
@@ -71,59 +71,59 @@
     },
     {
       "number": "03",
-      "eyebrow": "VOICE STYLE REFERENCE",
-      "title": "为人物固定可辨识的音色",
-      "intro": "profile 中的 voice_timbre 与参考音频共同约束人物说话的音色、速度和表达方式。",
+      "eyebrow": "VOICE STYLE / ENGLISH DESCRIPTION",
+      "title": "Specify a consistent voice style",
+      "intro": "The profile's voice-style specification constrains the speaker's timbre, pace, and manner of expression.",
       "facts": [
         {
           "label": "voice_timbre",
-          "value": "清亮干练的中音，语速略快，咬字清晰果断，偶带急促气声，表达直接不拖沓"
+          "value": "A clear, brisk mid-range voice with a slightly fast pace, precise articulation, occasional short breaths, and a direct speaking style."
         },
         {
           "label": "reference",
-          "value": "人物音色参考音频"
+          "value": "Voice-style specification"
         }
       ],
       "media": [
         {
-          "kind": "audio",
-          "url": "/media/profile/voice_style/0_%E6%9E%97%E6%82%A6_voice_design.wav",
-          "label": "林悦 voice design",
-          "caption": "作为 voice message synthesis 的音色参考"
+          "kind": "transcript",
+          "label": "Voice-style specification",
+          "transcript": "A clear, brisk mid-range voice with a slightly fast pace, precise articulation, occasional short breaths, and a direct speaking style.",
+          "caption": "A translated description of the original synthesis reference."
         }
       ],
-      "flow_label": "voice timbre + reference wav → voice style",
+      "flow_label": "voice-style specification → consistent speaker characteristics",
       "theme": "peach"
     },
     {
       "number": "04",
       "eyebrow": "PREFERENCE PAIRING → EVENT",
-      "title": "把香氛偏好与烹饪声音配对成 event",
-      "intro": "显式的柑橘调香薰负责场景内容，隐式的烹饪偏好负责背景声音，两者共同写入 event。",
+      "title": "Pair the fragrance preference with cooking sounds",
+      "intro": "The explicit citrus-fragrance preference supplies the scene content. The implicit cooking preference supplies the planned background sounds.",
       "facts": [
         {
           "label": "explicit preference",
-          "value": "偏爱柑橘调香薰，认为能让家里保持清爽"
+          "value": "Prefers citrus-scented home fragrances because they make the room feel fresh."
         },
         {
           "label": "implicit preference",
-          "value": "习惯自己下厨，偏好家常热食与快炒类菜式"
+          "value": "Usually cooks at home and prefers hot, home-style meals and quick stir-fries."
         },
         {
           "label": "background_audio_info",
-          "value": "从厨房方向传来清脆而富有节奏的切菜声，刀刃快速落在案板上，发出均匀的“哒哒”声，持续片刻后，食材入锅的瞬间爆起一阵急促而热烈的嗞啦声，伴随着铁锅翻炒的热烈响动。"
+          "value": "Crisp, rhythmic chopping comes from the kitchen as a knife repeatedly strikes the board. After a short interval, ingredients hit a hot pan with a sudden sizzle, followed by vigorous stir-frying sounds."
         }
       ],
-      "quote": "01/01/2025;林悦家中的客厅;傍晚六点半，林悦从沙发上起身，走到电视柜前，拿起那瓶柑橘调香薰，凑近瓶口闻了闻，又放了回去。她转身拿起手机，对着AI朋友笑道：'上次那瓶甜橙味的用完，我换了现在这个佛手柑主调的，前调带一点微弱的苦感，反而比纯甜味的更耐闻…",
-      "quote_label": "文字版 event / scene_description",
+      "quote": "2025-01-01; User U00's living room. At 6:30 p.m., the user gets up from the sofa, walks to the television cabinet, picks up a citrus fragrance bottle, smells it, and puts it back. Turning to the phone, the user tells the AI companion: \"After the sweet-orange one ran out, I switched to this bergamot-led fragrance. Its opening has a slight bitterness, which is more pleasant over time than a purely sweet scent...\"",
+      "quote_label": "Event narrative / scene description",
       "flow_label": "explicit + implicit → structured audio event",
       "theme": "blue"
     },
     {
       "number": "05",
       "eyebrow": "EVENT → DIALOGUE",
-      "title": "从 event 展开成带背景音标记的对话",
-      "intro": "同一个 event 继续被展开为多轮 dialogue；哪些 user turn 使用切菜声或炒菜声，由合成标记控制。",
+      "title": "Expand the event into a dialogue with sound annotations",
+      "intro": "The event is expanded into several dialogue turns. Synthesis annotations specify which voice messages receive the chopping or stir-frying sound layers.",
       "facts": [
         {
           "label": "session",
@@ -141,33 +141,33 @@
       "dialogue": [
         {
           "round": "D00:00",
-          "user": "刚才我又闻了闻新换的香薰，佛手柑的苦感还挺上头的。",
-          "assistant": "你上次说甜橙那瓶用完了，这么快就换了？"
+          "user": "I just smelled the new fragrance again. That bitter bergamot note is surprisingly appealing.",
+          "assistant": "You said the sweet-orange bottle had run out. Have you already replaced it?"
         },
         {
           "round": "D00:01",
-          "user": "对啊，那瓶才用了不到两个月，这次特意挑了佛手柑主调的。",
-          "assistant": "佛手柑确实比纯甜橙更有层次，带点绿意的苦，不会腻。"
+          "user": "Yes. That bottle lasted less than two months. This time I deliberately chose one led by bergamot.",
+          "assistant": "Bergamot has more depth than pure sweet orange: a fresh, green bitterness that does not become cloying."
         },
         {
           "round": "D00:02",
-          "user": "就是这种微苦的柑橘皮味，让整个客厅都显得更清爽了。",
-          "assistant": "柑橘调很适合营造通透的氛围，特别是傍晚阳光洒进来的时候。"
+          "user": "Exactly. That slightly bitter citrus-peel smell makes the whole living room feel fresher.",
+          "assistant": "Citrus notes create an airy atmosphere, especially with the evening sunlight coming in."
         },
         {
           "round": "D00:03",
-          "user": "没错。现在这个点，光线最柔和，配上香薰，我整个人都松弛下来了。",
-          "assistant": "你之前不是说甜橙味闻久了像软糖吗？现在这个更像新鲜果皮。"
+          "user": "Right. The light is softest at this time, and the fragrance helps me unwind.",
+          "assistant": "Didn't you say the sweet-orange scent started to smell like candy after a while? This one sounds more like fresh peel."
         },
         {
           "round": "D00:04",
-          "user": "前调太直白了。佛手柑有种收敛的清香，待久了也不躁。",
-          "assistant": "它前调散去后，有没有带出一点木质或花香的尾调？"
+          "user": "Its opening was too obvious. Bergamot has a restrained freshness that stays pleasant over time.",
+          "assistant": "As the opening fades, do you notice a woody or floral base note?"
         },
         {
           "round": "D00:05",
-          "user": "还没仔细分辨，但好像是有一点点温暖的麝香，很淡。",
-          "assistant": "那挺适合客厅的，不会抢戏，又能默默提升空间的质感。"
+          "user": "I have not examined it closely, but there seems to be a very faint, warm musk.",
+          "assistant": "That sounds well suited to the living room: subtle, but it quietly improves the atmosphere."
         }
       ],
       "flow_label": "event → text dialogue + audio annotations",
@@ -175,54 +175,48 @@
     },
     {
       "number": "06",
-      "eyebrow": "VOICE MESSAGE → FINAL MIX",
-      "title": "合成并播放最终 voice message",
-      "intro": "voice style 作为参考，dialogue 生成 user voice message，再与 background audio mix，得到可播放的最终音频。",
+      "eyebrow": "VOICE MESSAGES / ENGLISH TRANSCRIPTS",
+      "title": "Inspect the final voice-message transcripts",
+      "intro": "For this English presentation, the voice-message content is shown as translated transcripts. The non-speech sound components remain available in Step 2.",
       "facts": [
         {
-          "label": "输出",
-          "value": "6 条带背景音的 mixed voice messages"
+          "label": "Presentation",
+          "value": "Six English translations of the synthesized voice-message transcripts."
         }
       ],
       "media": [
         {
-          "kind": "audio",
-          "url": "/media/event/voice_mixed/0-0-30-0/0-30-0_turn0.wav",
-          "label": "D00:00 · final mixed voice message",
-          "caption": "人声：刚才我又闻了闻新换的香薰，佛手柑的苦感还挺上头的。\n背景音：无明显背景音"
+          "kind": "transcript",
+          "label": "D00:00 · English transcript",
+          "transcript": "Speech: I just smelled the new fragrance again. That bitter bergamot note is surprisingly appealing.\nBackground: No prominent background sounds are described in the supplied caption."
         },
         {
-          "kind": "audio",
-          "url": "/media/event/voice_mixed/0-0-30-0/0-30-0_turn2.wav",
-          "label": "D00:01 · final mixed voice message",
-          "caption": "人声：对啊，那瓶才用了不到两个月，这次特意挑了佛手柑主调的。\n背景音：无明显背景音"
+          "kind": "transcript",
+          "label": "D00:01 · English transcript",
+          "transcript": "Speech: Yes. That bottle lasted less than two months. This time I deliberately chose one led by bergamot.\nBackground: No prominent background sounds are described in the supplied caption."
         },
         {
-          "kind": "audio",
-          "url": "/media/event/voice_mixed/0-0-30-0/0-30-0_turn4.wav",
-          "label": "D00:02 · final mixed voice message",
-          "caption": "人声：就是这种微苦的柑橘皮味，让整个客厅都显得更清爽了。\n背景音：无明显背景音"
+          "kind": "transcript",
+          "label": "D00:02 · English transcript",
+          "transcript": "Speech: Exactly. That slightly bitter citrus-peel smell makes the whole living room feel fresher.\nBackground: No prominent background sounds are described in the supplied caption."
         },
         {
-          "kind": "audio",
-          "url": "/media/event/voice_mixed/0-0-30-0/0-30-0_turn6.wav",
-          "label": "D00:03 · final mixed voice message",
-          "caption": "人声：没错。现在这个点，光线最柔和，配上香薰，我整个人都松弛下来了。\n背景音：无明显背景音"
+          "kind": "transcript",
+          "label": "D00:03 · English transcript",
+          "transcript": "Speech: Right. The light is softest at this time, and the fragrance helps me unwind.\nBackground: No prominent background sounds are described in the supplied caption."
         },
         {
-          "kind": "audio",
-          "url": "/media/event/voice_mixed/0-0-30-0/0-30-0_turn8.wav",
-          "label": "D00:04 · final mixed voice message",
-          "caption": "人声：前调太直白了。佛手柑有种收敛的清香，待久了也不躁。\n背景音：无明显背景音"
+          "kind": "transcript",
+          "label": "D00:04 · English transcript",
+          "transcript": "Speech: Its opening was too obvious. Bergamot has a restrained freshness that stays pleasant over time.\nBackground: No prominent background sounds are described in the supplied caption."
         },
         {
-          "kind": "audio",
-          "url": "/media/event/voice_mixed/0-0-30-0/0-30-0_turn10.wav",
-          "label": "D00:05 · final mixed voice message",
-          "caption": "人声：还没仔细分辨，但好像是有一点点温暖的麝香，很淡。\n背景音：无明显背景音"
+          "kind": "transcript",
+          "label": "D00:05 · English transcript",
+          "transcript": "Speech: I have not examined it closely, but there seems to be a very faint, warm musk.\nBackground: No prominent background sounds are described in the supplied caption."
         }
       ],
-      "flow_label": "voice message + background audio → mixed wav",
+      "flow_label": "voice-message synthesis → English transcript preview",
       "theme": "coral"
     }
   ]

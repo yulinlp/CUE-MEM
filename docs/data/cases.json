@@ -2,18 +2,18 @@
   {
     "id": "image",
     "kind": "image",
-    "title": "从偏好到视觉事件",
-    "subtitle": "Pixel × 窗台多肉：一个历史图片 turn 的合成链路",
-    "description": "这个 case 展示隐式视觉偏好、显式宠物实体、事件文本和最终历史图像如何逐步汇合。",
+    "title": "From preferences to visual events",
+    "subtitle": "Pixel and windowsill succulents: synthesizing an image-based history turn",
+    "description": "Trace how an implicit visual preference and an explicit pet entity become an event narrative and a history image.",
     "badge": "CASE 01 · IMAGE",
     "step_count": 5
   },
   {
     "id": "audio",
     "kind": "audio",
-    "title": "从偏好到语音事件",
-    "subtitle": "香氛 × 烹饪声：一个历史 voice-message session 的合成链路",
-    "description": "这个 case 展示隐式音频偏好、背景声音、人物音色、事件文本和最终可播放语音如何组合。",
+    "title": "From preferences to audio events",
+    "subtitle": "Citrus fragrance and cooking sounds: synthesizing a voice-message session",
+    "description": "Trace the audio construction pipeline through non-speech sound samples, a voice-style specification, and English dialogue transcripts.",
     "badge": "CASE 02 · AUDIO",
     "step_count": 6
   }

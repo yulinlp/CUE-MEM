@@ -1,12 +1,3 @@
-function savedLanguage() {
-  try {
-    const language = window.localStorage.getItem("cue-mem-language");
-    return language === "en" ? "en" : "zh";
-  } catch {
-    return "zh";
-  }
-}
-
 const state = {
   cases: [],
   current: null,
@@ -19,76 +10,58 @@ const state = {
   runId: 0,
   qaCases: [],
   results: null,
-  language: savedLanguage(),
 };
 
-const I18N = {
-  zh: {
-    benchmarkEyebrow: "MULTIMODAL MEMORY BENCHMARK", benchmarkIntro: "现有长期记忆评测多数只关注文本或显式多模态信息，对用户消息中反复出现的隐式线索关注不足：<br /><span class=\"benchmark-intro-list\">1、图片背景、边缘<br />2、语音消息的背景音</span><br />本研究构建 CUE-Mem Benchmark，旨在评估多模态智能体从隐式线索中检索并应用长期用户记忆的能力。", users: "users", qaPairs: "QA pairs", sessions: "sessions",
-    dialogueTurns: "dialogue turns", images: "images", audioClips: "audio clips", paperSoon: "Paper · coming soon",
-    navConstruction: "01 · 数据构造", navQa: "02 · QA 案例", navResults: "03 · 实验结果",
-    dataConstruction: "数据构造", constructionTitle: "Benchmark 数据<br /><span>构造流程</span>",
-    constructionDescription: "两个代表性案例展示了如何将用户画像偏好转化为结构化事件和多模态历史。<br />选择一个案例，使用步骤按钮查看完整的构造过程。",
-    playFlow: "播放构造流程", nextStep: "下一步", reset: "重置", qaExamples: "QA EXAMPLES", qaTitle: "四类评测任务",
-    qaDescription: "每个案例先展示问题和检索到的记忆线索。展开答案面板可查看标准答案及其考察的偏好。",
-    experimentalResults: "实验结果 · DEMO V3", resultsTitle: "三个研究问题",
-    resultsDescription: "结果整理自论文。切换 RQ1、RQ2 和 RQ3，查看主要对比、caption 质量权衡及原生多模态检索行为。",
-    caseSources: ["Profile records", "Event annotations", "Dialogue history", "Media outputs"],
-    memoryClues: "MEMORY CLUES", question: "QUESTION", viewAnswer: "查看答案", goldAnswer: "GOLD ANSWER", preference: "PREFERENCE EVALUATED",
-    explicit: "Explicit", implicit: "Implicit", eiGap: "EI-Gap", experimentalConclusion: "EXPERIMENTAL CONCLUSION",
-    caseLoading: "正在读取构造案例…", qaLoading: "正在读取 QA 案例…", resultLoading: "正在读取实验结果…", ready: "准备播放", complete: "流程已完成",
-  },
-  en: {
-    benchmarkEyebrow: "MULTIMODAL MEMORY BENCHMARK", benchmarkIntro: "Most existing long-term memory evaluations focus on text or explicit multimodal information, paying limited attention to implicit cues that recur in user messages:<br /><span class=\"benchmark-intro-list\">1. Image backgrounds and peripheral details<br />2. Background sounds in voice messages</span><br />CUE-Mem is designed to evaluate whether multimodal agents can retrieve and apply long-term user memory from such implicit cues.", users: "users", qaPairs: "QA pairs", sessions: "sessions",
-    dialogueTurns: "dialogue turns", images: "images", audioClips: "audio clips", paperSoon: "Paper · coming soon",
-    navConstruction: "01 · Data construction", navQa: "02 · QA cases", navResults: "03 · Results",
-    dataConstruction: "DATA CONSTRUCTION", constructionTitle: "Benchmark data<br /><span>construction process</span>",
-    constructionDescription: "Two representative cases illustrate how profile-level preferences are transformed into structured events and multimodal history.<br />Select a case, then use the step controls to reveal the construction sequence.",
-    playFlow: "Play construction flow", nextStep: "Next", reset: "Reset", qaExamples: "QA EXAMPLES", qaTitle: "Four evaluation settings",
-    qaDescription: "Each example presents the question and retrieved memory clues first. Expand the answer panel to reveal the gold answer and the preference being evaluated.",
-    experimentalResults: "EXPERIMENTAL RESULTS · DEMO V3", resultsTitle: "Three research questions",
-    resultsDescription: "Results transcribed from the paper. Switch between RQ1, RQ2, and RQ3 to inspect the main comparison, caption-quality trade-off, and native multimodal retrieval behavior.",
-    caseSources: ["Profile records", "Event annotations", "Dialogue history", "Media outputs"],
-    memoryClues: "MEMORY CLUES", question: "QUESTION", viewAnswer: "View answer", goldAnswer: "GOLD ANSWER", preference: "PREFERENCE EVALUATED",
-    explicit: "Explicit", implicit: "Implicit", eiGap: "EI-Gap", experimentalConclusion: "EXPERIMENTAL CONCLUSION",
-    caseLoading: "Loading construction case…", qaLoading: "Loading QA cases…", resultLoading: "Loading experiment results…", ready: "Ready", complete: "Flow complete",
-  },
+
+const LABELS = {
+  "benchmarkEyebrow": "MULTIMODAL MEMORY BENCHMARK",
+  "benchmarkIntro": "Most existing long-term memory evaluations focus on text or explicit multimodal information, paying limited attention to implicit cues that recur in user messages:<br /><span class=\"benchmark-intro-list\">1. Image backgrounds and peripheral details<br />2. Background sounds in voice messages</span><br />CUE-Mem is designed to evaluate whether multimodal agents can retrieve and apply long-term user memory from such implicit cues.",
+  "users": "users",
+  "qaPairs": "QA pairs",
+  "sessions": "sessions",
+  "dialogueTurns": "dialogue turns",
+  "images": "images",
+  "audioClips": "audio clips",
+  "paperSoon": "Paper · coming soon",
+  "navConstruction": "01 · Data construction",
+  "navQa": "02 · QA cases",
+  "navResults": "03 · Results",
+  "dataConstruction": "DATA CONSTRUCTION",
+  "constructionTitle": "Benchmark data<br /><span>construction process</span>",
+  "constructionDescription": "Two representative cases illustrate how profile-level preferences are transformed into structured events and multimodal history.<br />Select a case, then use the step controls to reveal the construction sequence.",
+  "playFlow": "Play construction flow",
+  "nextStep": "Next",
+  "reset": "Reset",
+  "qaExamples": "QA EXAMPLES",
+  "qaTitle": "Four evaluation settings",
+  "qaDescription": "Each example presents the question and retrieved memory clues first. Expand the answer panel to reveal the gold answer and the preference being evaluated.",
+  "experimentalResults": "EXPERIMENTAL RESULTS · DEMO V3",
+  "resultsTitle": "Three research questions",
+  "resultsDescription": "Results transcribed from the paper. Switch between RQ1, RQ2, and RQ3 to inspect the main comparison, caption-quality trade-off, and native multimodal retrieval behavior.",
+  "caseSources": [
+    "Profile records",
+    "Event annotations",
+    "Dialogue history",
+    "Media outputs"
+  ],
+  "memoryClues": "MEMORY CLUES",
+  "question": "QUESTION",
+  "viewAnswer": "View answer",
+  "goldAnswer": "GOLD ANSWER",
+  "preference": "PREFERENCE EVALUATED",
+  "explicit": "Explicit",
+  "implicit": "Implicit",
+  "eiGap": "EI-Gap",
+  "experimentalConclusion": "EXPERIMENTAL CONCLUSION",
+  "caseLoading": "Loading construction case…",
+  "qaLoading": "Loading QA cases…",
+  "resultLoading": "Loading experiment results…",
+  "ready": "Ready",
+  "complete": "Flow complete"
 };
 
 function t(key) {
-  return I18N[state.language][key] ?? I18N.en[key] ?? key;
-}
-
-function applyLanguage() {
-  document.documentElement.lang = state.language === "zh" ? "zh-CN" : "en";
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    element.innerHTML = t(element.dataset.i18n);
-  });
-  const toggle = document.getElementById("language-toggle");
-  if (toggle) {
-    toggle.textContent = state.language === "zh" ? "EN" : "中";
-    toggle.setAttribute("aria-label", state.language === "zh" ? "Switch to English" : "切换到中文");
-    toggle.title = toggle.getAttribute("aria-label");
-  }
-}
-
-function toggleLanguage() {
-  state.language = state.language === "zh" ? "en" : "zh";
-  try {
-    window.localStorage.setItem("cue-mem-language", state.language);
-  } catch {
-    // Anonymous review hosting may disable persistent browser storage.
-  }
-  applyLanguage();
-  if (state.qaCases.length) renderQaCases(state.qaCases);
-  if (state.results) renderResults(state.results);
-  if (state.cases.length) {
-    renderTabs();
-    if (state.current) {
-      renderSummary(state.current);
-      renderFlow();
-    }
-  }
+  return LABELS[key] ?? key;
 }
 
 const refs = {
@@ -274,13 +247,15 @@ function renderMedia(mediaItems, step) {
     }
     if (media.kind === "audio") {
       card.append(createAudioPlayer(media.url, media.label));
+    } else if (media.kind === "transcript") {
+      card.append(node("blockquote", "media-transcript", media.transcript));
     } else {
       const figure = document.createElement("figure");
       const image = document.createElement("img");
       image.src = media.url;
       image.alt = media.caption || media.label || "CUE-Mem media";
       image.loading = "lazy";
-      image.title = state.language === "zh" ? "点击打开原图" : "Click to open original image";
+      image.title = "Click to open original image";
       image.addEventListener("click", () => window.open(media.url, "_blank", "noopener"));
       figure.append(image);
       card.append(figure);
@@ -293,17 +268,6 @@ function renderMedia(mediaItems, step) {
     wrapper.append(card);
   });
   return wrapper;
-}
-
-function retryAudioSource(audio) {
-  if (audio.dataset.retried === "true") return;
-  const source = new URL(audio.src, window.location.origin);
-  const eventPrefix = "/media/event/voice_mixed/";
-  if (!source.pathname.startsWith(eventPrefix)) return;
-  audio.dataset.retried = "true";
-  source.pathname = source.pathname.replace(eventPrefix, "/media/voice_mixed/");
-  audio.src = source.href;
-  audio.load();
 }
 
 function formatAudioTime(seconds) {
@@ -324,11 +288,11 @@ function createAudioPlayer(url, label) {
   progress.min = "0";
   progress.max = "100";
   progress.value = "0";
+  progress.setAttribute("aria-label", `Playback position for ${label || "audio clip"}`);
   const time = node("span", "custom-audio-time", "0:00 / 0:00");
   const audio = document.createElement("audio");
   audio.preload = "none";
   audio.src = url;
-  audio.addEventListener("error", () => retryAudioSource(audio));
   const setButtonState = (playing, failed = false) => {
     button.classList.toggle("is-playing", playing);
     button.classList.toggle("is-error", failed);
@@ -365,7 +329,7 @@ function renderDialogue(dialogue) {
     const bubbles = node("div");
     if (item.user) {
       const userBubble = node("div", "dialogue-bubble");
-      userBubble.append(node("span", "dialogue-role", "USER / voice message"));
+      userBubble.append(node("span", "dialogue-role", "USER / English transcript"));
       userBubble.append(node("span", "", item.user));
       bubbles.append(userBubble);
     }
@@ -415,6 +379,7 @@ function renderQaClues(mediaItems) {
   if (!mediaItems || !mediaItems.length) return null;
   const images = mediaItems.filter((item) => item.kind === "image");
   const audio = mediaItems.filter((item) => item.kind === "audio");
+  const transcripts = mediaItems.filter((item) => item.kind === "transcript");
   const wrapper = node("div", "qa-clues");
   wrapper.append(node("p", "qa-subheading", t("memoryClues")));
 
@@ -442,6 +407,21 @@ function renderQaClues(mediaItems) {
       audioGrid.append(item);
     });
     wrapper.append(audioGrid);
+  }
+  if (transcripts.length) {
+    wrapper.append(node("p", "qa-transcript-note", "English translations of the selected voice-message captions. Expand a clue to read its transcript."));
+    const transcriptList = node("div", "qa-transcript-list");
+    transcripts.forEach((media) => {
+      const item = node("details", "qa-transcript");
+      const summary = node("summary", "");
+      summary.append(node("span", "", media.label), node("span", "qa-transcript-action", "View transcript"));
+      const body = node("div", "qa-transcript-body");
+      body.append(node("p", "qa-transcript-text", media.transcript));
+      if (media.caption) body.append(node("p", "qa-transcript-caption", media.caption));
+      item.append(summary, body);
+      transcriptList.append(item);
+    });
+    wrapper.append(transcriptList);
   }
   return wrapper;
 }
@@ -494,9 +474,7 @@ function renderQaCase(qaCase) {
     const refusalInfo = node("div", "qa-refusal-info");
     refusalInfo.append(
       node("span", "qa-subheading", "ANSWER REFUSAL · 8 SUBTYPES"),
-      node("p", "qa-refusal-summary", state.language === "zh"
-        ? `本任务共包含 8 个小类；本题属于：${qaCase.adversarial_type_label}（${qaCase.adversarial_type}）`
-        : `This task contains 8 subtypes; this case is ${qaCase.adversarial_type} (${qaCase.adversarial_type_label}).`),
+      node("p", "qa-refusal-summary", `This task contains 8 subtypes; this case is ${qaCase.adversarial_type} (${qaCase.adversarial_type_label}).`),
     );
     const subtypeList = node("div", "qa-subtype-list");
     qaCase.adversarial_subtypes.forEach(([key, value]) => {
@@ -646,10 +624,7 @@ function renderRq1(result) {
     grid.append(card);
   });
   section.append(grid);
-  section.append(renderExperimentConclusion(state.language === "zh" ? [
-    "RQ1 表明，文本化记忆系统在显式证据上的表现明显优于隐式证据；即使使用较强的记忆方法，隐式 Memory Avg. 仍显著落后于 Oracle Evidence。",
-    "主要瓶颈不是回答问题本身，而是从长文本历史中保留、检索并整合分散的背景线索。",
-  ] : [
+  section.append(renderExperimentConclusion([
     "RQ1 shows that textualized memory systems perform substantially better with explicit than implicit evidence; even strong memory methods remain far below Oracle Evidence on implicit Memory Avg.",
     "The main bottleneck is not answering the question itself, but preserving, retrieving, and integrating dispersed background cues from long textual histories.",
   ]));
@@ -712,7 +687,7 @@ function renderRq2(result) {
   const audioNote = node("div", "rq2-audio-note");
   audioNote.append(
     node("strong", "", "Audio settings"),
-    node("span", "", state.language === "zh" ? "ASR：只进行语音识别；Hint：用音频提示生成包含背景音的 caption；Split：将人声与背景音分离后分别识别和描述。" : "ASR: speech recognition only; Hint: audio prompting to generate captions that include background sounds; Split: separate speech from background audio and describe them independently."),
+    node("span", "", "ASR: speech recognition only; Hint: audio prompting to generate captions that include background sounds; Split: separate speech from background audio and describe them independently."),
   );
   audioQuality.append(audioNote);
   quality.append(audioQuality);
@@ -736,21 +711,18 @@ function renderRq2(result) {
   image.loading = "lazy";
   image.addEventListener("click", () => window.open(image.src, "_blank", "noopener"));
   const caption = document.createElement("figcaption");
-  caption.textContent = state.language === "zh" ? "论文 Figure：cue-aware textualization 的效果与成本；其中 (c) 展示 retrieved tokens 与准确率之间的 trade-off。" : "Paper figure: the effects and costs of cue-aware textualization; panel (c) shows the trade-off between retrieved tokens and accuracy.";
+  caption.textContent = "Paper figure: the effects and costs of cue-aware textualization; panel (c) shows the trade-off between retrieved tokens and accuracy.";
   figure.append(image, caption);
   tradeoff.append(figure);
 
   const interpretation = node("div", "rq2-figure-explanation");
   interpretation.append(
     node("span", "qa-subheading", "HOW TO READ THIS FIGURE"),
-    node("p", "", state.language === "zh" ? "图中 (c) 表明，caption 越详细，检索到的上下文 token 数量增长越快：从 Medium 的约 1.9k tokens/QA 增加到 Detailed 的约 7.0k。与此同时，implicit accuracy 从 53.3 提升到 62.2，而 explicit accuracy 仅从 70.9 提升到 72.4。也就是说，更丰富的 caption 能保留更多隐式背景线索、改善隐式记忆，但需要付出显著的上下文和推理成本；这是一个 preservation–efficiency trade-off，而不是无代价的性能提升。" : "Panel (c) shows that more detailed captions sharply increase retrieved context, from about 1.9k tokens/QA for Medium to 7.0k for Detailed. Implicit accuracy rises from 53.3 to 62.2, while explicit accuracy increases only from 70.9 to 72.4. Richer captions preserve more background cues and improve implicit memory, but at a substantial context and reasoning cost: a preservation–efficiency trade-off rather than a free performance gain."),
+    node("p", "", "Panel (c) shows that more detailed captions sharply increase retrieved context, from about 1.9k tokens/QA for Medium to 7.0k for Detailed. Implicit accuracy rises from 53.3 to 62.2, while explicit accuracy increases only from 70.9 to 72.4. Richer captions preserve more background cues and improve implicit memory, but at a substantial context and reasoning cost: a preservation–efficiency trade-off rather than a free performance gain."),
   );
   tradeoff.append(interpretation);
   section.append(tradeoff);
-  section.append(renderExperimentConclusion(state.language === "zh" ? [
-    "RQ2 表明，更细致的图像 caption 和更充分的音频拆分能够恢复更多隐式线索，提升隐式记忆表现并缩小 EI-Gap。",
-    "但这种收益并不均匀，而且会显著增加 retrieved context；文本化质量改善了线索保存，却无法消除效率与证据使用能力之间的权衡。",
-  ] : [
+  section.append(renderExperimentConclusion([
     "RQ2 shows that more detailed image captions and more complete audio splitting recover more implicit cues, improve implicit memory, and narrow the EI-Gap.",
     "The gains are uneven and substantially increase retrieved context; better textualization preserves cues but cannot remove the trade-off between efficiency and evidence use.",
   ]));
@@ -761,11 +733,11 @@ function renderRq3(result) {
   const section = node("div", "result-content");
   section.append(resultSectionIntro(result));
   const notation = node("div", "rq3-notation");
-  notation.append(node("strong", "", "RQ3 notation"), node("span", "", state.language === "zh" ? "格式：Index / Use" : "Format: Index / Use"));
+  notation.append(node("strong", "", "RQ3 notation"), node("span", "", "Format: Index / Use"));
   const notationTable = document.createElement("table");
   notationTable.className = "rq3-notation-table";
   const head = document.createElement("tr");
-  [state.language === "zh" ? "变体" : "Variant", "Index", "Use"].forEach((text) => head.append(node("th", "", text)));
+  ["Variant", "Index", "Use"].forEach((text) => head.append(node("th", "", text)));
   notationTable.append(head);
   [
     ["T / T", "Textualized", "Textualized"],
@@ -790,7 +762,7 @@ function renderRq3(result) {
   result.systems.forEach((system) => {
     const card = node("article", "result-card rq3-backbone-card");
     card.append(node("div", "result-card-title", system.name));
-    card.append(node("p", "result-card-note", state.language === "zh" ? "四种 Index / Use 组合的 Explicit、Implicit 与 EI-Gap 对比" : "Explicit, Implicit, and EI-Gap across four Index / Use combinations"));
+    card.append(node("p", "result-card-note", "Explicit, Implicit, and EI-Gap across four Index / Use combinations"));
     const variantGrid = node("div", "rq3-backbone-variants");
     variants.forEach(([short, description]) => {
       const row = system.rows.find((item) => {
@@ -814,7 +786,7 @@ function renderRq3(result) {
 
   const retrieval = node("article", "result-card retrieval-card");
   retrieval.append(node("div", "result-card-title", "Supporting-evidence retrieval"));
-  retrieval.append(node("p", "result-card-note", state.language === "zh" ? "在 k = 25 时，MM-Index 将隐式召回率从 23.1 提升到 29.7，但将精确率从 12.4 降至 6.1。" : "At k = 25, MM-Index raises implicit recall from 23.1 to 29.7, but lowers precision from 12.4 to 6.1."));
+  retrieval.append(node("p", "result-card-note", "At k = 25, MM-Index raises implicit recall from 23.1 to 29.7, but lowers precision from 12.4 to 6.1."));
   const table = node("div", "retrieval-table");
   const header = node("div", "retrieval-row retrieval-header");
   ["k", "Text-Index / R", "MM-Index / R", "Text-Index / P", "MM-Index / P"].forEach((label) => header.append(node("span", "", label)));
@@ -830,11 +802,7 @@ function renderRq3(result) {
   });
   retrieval.append(table);
   section.append(retrieval);
-  section.append(renderExperimentConclusion(state.language === "zh" ? [
-    "RQ3 表明，原生多模态访问的收益取决于 backbone：MM-Use 在 Qwen 上能够改善隐式 Memory Avg.，但在 MiniCPM 上反而下降。",
-    "MM-Index 虽然提高隐式召回，却明显降低精确率，引入的检索噪声抵消了收益。",
-    "原生多模态访问能够保留被文本化遗漏的信息，但并不能自动解决检索和证据整合问题。",
-  ] : [
+  section.append(renderExperimentConclusion([
     "RQ3 shows that the benefit of native multimodal access depends on the backbone: MM-Use improves implicit Memory Avg. on Qwen, but reduces it on MiniCPM.",
     "Although MM-Index improves implicit recall, it sharply lowers precision; the resulting retrieval noise offsets the recovered evidence.",
     "Native multimodal access preserves information lost in textualization, but does not automatically solve retrieval and evidence integration.",
@@ -905,7 +873,7 @@ function renderStep(step, index, total) {
   if (media) content.append(media);
 
   const controls = node("div", "step-controls");
-  const previousButton = node("button", "step-previous-button", state.language === "zh" ? "← 上一步" : "← Previous");
+  const previousButton = node("button", "step-previous-button", "← Previous");
   previousButton.type = "button";
   previousButton.dataset.first = index === 0 ? "true" : "false";
   previousButton.disabled = index === 0;
@@ -917,19 +885,19 @@ function renderStep(step, index, total) {
   state.previousButtons.push(previousButton);
   controls.append(previousButton);
 
-  const nextButton = node("button", "step-next-button", state.language === "zh" ? "下一步 →" : "Next →");
+  const nextButton = node("button", "step-next-button", "Next →");
   nextButton.type = "button";
   nextButton.disabled = index === total - 1;
   nextButton.title = index === total - 1
-    ? (state.language === "zh" ? "已经是最后一步" : "This is the last step")
-    : (state.language === "zh" ? "展示下一步" : "Show next step");
+    ? ("This is the last step")
+    : ("Show next step");
   nextButton.addEventListener("click", () => {
     if (!state.busy) revealNext();
   });
   state.nextButtons.push(nextButton);
   controls.append(nextButton);
   if (index === total - 1) {
-    const topButton = node("button", "step-top-button", state.language === "zh" ? "↑ 回到上方" : "↑ Back to top");
+    const topButton = node("button", "step-top-button", "↑ Back to top");
     topButton.type = "button";
     topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     controls.append(topButton);
@@ -958,7 +926,7 @@ function renderFlow() {
   state.previousButtons = [];
   state.visibleCount = 0;
 
-  const empty = node("div", "empty-state", state.language === "zh" ? "点击“播放构造流程”，按时间顺序展开 profile → event → artifact" : "Click “Play construction flow” to reveal profile → event → artifact in order");
+  const empty = node("div", "empty-state", "Click “Play construction flow” to reveal profile → event → artifact in order");
   refs.canvas.append(empty);
 
   state.current.steps.forEach((step, index) => {
@@ -1002,9 +970,7 @@ function updateProgress() {
   } else if (state.visibleCount >= total) {
     refs.progressLabel.textContent = t("complete");
   } else {
-    refs.progressLabel.textContent = state.language === "zh"
-      ? `已展示 ${state.visibleCount} / ${total}`
-      : `${state.visibleCount} / ${total} shown`;
+    refs.progressLabel.textContent = `${state.visibleCount} / ${total} shown`;
   }
 }
 
@@ -1060,15 +1026,14 @@ async function selectCase(caseId) {
     renderSummary(state.current);
     renderFlow();
   } catch (error) {
-    refs.title.textContent = state.language === "zh" ? "无法读取案例" : "Unable to load case";
+    refs.title.textContent = "Unable to load case";
     refs.summary.replaceChildren(node("p", "", error.message));
-    refs.canvas.replaceChildren(node("div", "error-state", state.language === "zh" ? `案例读取失败：${error.message}` : `Case loading failed: ${error.message}`));
+    refs.canvas.replaceChildren(node("div", "error-state", `Case loading failed: ${error.message}`));
   }
 }
 
 async function init() {
-  applyLanguage();
-  document.getElementById("language-toggle").addEventListener("click", toggleLanguage);
+  document.documentElement.lang = "en";
   refs.pageNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => showPage(link.dataset.page, true));
   });
@@ -1094,8 +1059,8 @@ async function init() {
     if (state.cases.length) await selectCase(state.cases[0].id);
   } catch (error) {
     refs.title.textContent = "Demo server unavailable";
-    refs.canvas.replaceChildren(node("div", "error-state", state.language === "zh" ? `后端连接失败：${error.message}` : `Backend connection failed: ${error.message}`));
-    refs.resultsPanel.replaceChildren(node("div", "error-state", state.language === "zh" ? `实验结果读取失败：${error.message}` : `Experiment results failed to load: ${error.message}`));
+    refs.canvas.replaceChildren(node("div", "error-state", `Backend connection failed: ${error.message}`));
+    refs.resultsPanel.replaceChildren(node("div", "error-state", `Experiment results failed to load: ${error.message}`));
   }
 }
 
