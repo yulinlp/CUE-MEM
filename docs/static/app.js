@@ -1,3 +1,12 @@
+function savedLanguage() {
+  try {
+    const language = window.localStorage.getItem("cue-mem-language");
+    return language === "en" ? "en" : "zh";
+  } catch {
+    return "zh";
+  }
+}
+
 const state = {
   cases: [],
   current: null,
@@ -10,7 +19,7 @@ const state = {
   runId: 0,
   qaCases: [],
   results: null,
-  language: window.localStorage.getItem("cue-mem-language") || "zh",
+  language: savedLanguage(),
 };
 
 const I18N = {
@@ -65,7 +74,11 @@ function applyLanguage() {
 
 function toggleLanguage() {
   state.language = state.language === "zh" ? "en" : "zh";
-  window.localStorage.setItem("cue-mem-language", state.language);
+  try {
+    window.localStorage.setItem("cue-mem-language", state.language);
+  } catch {
+    // Anonymous review hosting may disable persistent browser storage.
+  }
   applyLanguage();
   if (state.qaCases.length) renderQaCases(state.qaCases);
   if (state.results) renderResults(state.results);
@@ -130,7 +143,11 @@ function showPage(pageId, updateHash = false) {
     else link.removeAttribute("aria-current");
   });
   if (updateHash && window.location.hash !== `#${page}`) {
-    window.history.pushState({}, "", `#${page}`);
+    try {
+      window.history.pushState({}, "", `#${page}`);
+    } catch {
+      window.location.hash = page;
+    }
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -140,9 +157,16 @@ function formatResultNumber(value) {
 }
 
 async function getJson(url) {
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-  const value = await response.json();
+  const bundled = window.CUE_MEM_DEMO_DATA;
+  const key = url.replace(/^\.\//, "");
+  let value;
+  if (bundled && Object.prototype.hasOwnProperty.call(bundled, key)) {
+    value = bundled[key];
+  } else {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    value = await response.json();
+  }
   const rewrite = (item) => {
     if (Array.isArray(item)) return item.map(rewrite);
     if (item && typeof item === "object") return Object.fromEntries(Object.entries(item).map(([key, value]) => [key, rewrite(value)]));
