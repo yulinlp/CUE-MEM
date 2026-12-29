@@ -38,7 +38,7 @@ CUE-Mem evaluates how agents retain and use user information from multimodal con
 | 🎯 **Personalized Recommendation** | Information needed for a new recommendation |
 | 🛑 **Answer Refusal** | Whether the history provides enough evidence to answer |
 
-The repository includes **data-construction scripts**, **RQ1–RQ3 evaluation pipelines**, and **interactive demos**. The dataset is available on [Hugging Face](__ANON_DATASET_URL__).
+The repository includes **data-construction scripts**, **RQ1–RQ3 evaluation pipelines**, and **interactive demos**. The dataset is available on [Hugging Face](https://huggingface.co/datasets/cue-mem-review-2027/CUE-Mem-anonymous).
 
 ## Getting started
 
@@ -72,7 +72,7 @@ For GPU experiments, install PyTorch for your CUDA version. Install the packages
 
 ```bash
 python -m pip install huggingface_hub
-hf download __ANON_DATASET_ID__ --repo-type dataset --local-dir benchmark-data
+hf download cue-mem-review-2027/CUE-Mem-anonymous --repo-type dataset --local-dir benchmark-data
 
 python -m scripts.prepare_dataset \
   --dataset-root benchmark-data \

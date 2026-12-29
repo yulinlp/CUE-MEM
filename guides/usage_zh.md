@@ -1,6 +1,6 @@
 # CUE-Mem 详细运行说明
 
-返回 [项目首页](../README.md)。完整数据见 [Hugging Face](__ANON_DATASET_URL__)，仓库中的 `docs/` 已包含精选 Demo 媒体。下文“数据不随仓库提供”指完整实验数据。
+返回 [项目首页](../README.md)。完整数据见 [Hugging Face](https://huggingface.co/datasets/cue-mem-review-2027/CUE-Mem-anonymous)，仓库中的 `docs/` 已包含精选 Demo 媒体。下文“数据不随仓库提供”指完整实验数据。
 
 
 `CUE-Mem-public` 是 CUE-Mem 实验代码的公开、代码优先版本，面向希望复现实验流程、替换自己的数据或接入自己的模型服务的使用者。
