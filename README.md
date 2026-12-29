@@ -23,8 +23,8 @@
 </p>
 
 <p align="center">
-  <a href="https://anonymous.4open.science/w/CUE-MEM-925B/"><img src="assets/benchmark.png" alt="CUE-Mem: from multimodal user histories and implicit cues to four memory evaluation tasks" width="100%"></a><br>
-  <sub>CUE-Mem construction and evaluation. <a href="https://anonymous.4open.science/w/CUE-MEM-925B/">Explore image, audio, and QA examples in the interactive demo →</a></sub>
+  <a href="https://anonymous.4open.science/w/CUE-MEM-925B/index.html"><img src="assets/benchmark.png" alt="CUE-Mem: from multimodal user histories and implicit cues to four memory evaluation tasks" width="100%"></a><br>
+  <sub>CUE-Mem construction and evaluation. <a href="https://anonymous.4open.science/w/CUE-MEM-925B/index.html">Explore image, audio, and QA examples in the interactive demo →</a></sub>
 </p>
 
 ## Overview
@@ -44,7 +44,7 @@ The repository includes **data-construction scripts**, **RQ1–RQ3 evaluation pi
 
 ### 1. Browse the demo
 
-Explore the [online demo](https://anonymous.4open.science/w/CUE-MEM-925B/), or run it locally:
+Explore the [online demo](https://anonymous.4open.science/w/CUE-MEM-925B/index.html), or run it locally:
 
 ```bash
 # Extract the anonymous code archive, then enter its root directory.
