@@ -21,7 +21,7 @@ class DatasetPreparationTests(unittest.TestCase):
             out = Path(temp) / 'benchmark'
             report = prepare(root, out)
             result = json.loads((out / 'data/dialog/base' / source.name).read_text())
-            self.assertEqual(result['input_image'], [str(media)])
+            self.assertEqual(result['input_image'], [str(media.resolve())])
             self.assertEqual(result['answer'], 'B')
             self.assertEqual(result['question'], original['question'])
             self.assertEqual(result['score'], original['score'])

@@ -4,19 +4,9 @@
   <b>Long-Term Memory for Omni-Modal Agents</b>
 </p>
 
-<p align="center">
-  Yulin Hu · Yanyan Zhao · Zimo Long · Xing Fu · Mengtong Ji<br>
-  Weixiang Zhao · Yutai Hou · Qianchao Wang · Dandan Tu<br>
-  <sub>Harbin Institute of Technology &nbsp; · &nbsp; Huawei Technologies Co., Ltd.</sub>
-</p>
+<p align="center">Anonymous Authors</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/AAAI_2027-Under_Review-315EA8?style=flat-square" alt="AAAI 2027 · Under Review">
-  <a href="https://reichenbach1854-hash.github.io/CUE-Mem/"><img src="https://img.shields.io/badge/🌐_Online_Demo-Explore-2563EB?style=flat-square" alt="Online demo"></a>
-  <a href="https://huggingface.co/datasets/Kkryptonite/CUE-Mem"><img src="https://img.shields.io/badge/🤗_Hugging_Face-Dataset-FFCC4D?style=flat-square" alt="Dataset on Hugging Face"></a>
-  <a href="#getting-started"><img src="https://img.shields.io/badge/🚀_Quick_Start-Code-16A085?style=flat-square" alt="Quick start"></a>
-  <a href="https://arxiv.org/abs/2609.32574"><img src="https://img.shields.io/badge/arXiv-2609.32574-B31B1B?style=flat-square" alt="arXiv:2609.32574"></a>
-</p>
+<p align="center">Anonymous review artifact</p>
 
 <p align="center">
   <a href="#overview">Overview</a> •
@@ -33,8 +23,8 @@
 </p>
 
 <p align="center">
-  <a href="https://reichenbach1854-hash.github.io/CUE-Mem/"><img src="assets/benchmark.png" alt="CUE-Mem: from multimodal user histories and implicit cues to four memory evaluation tasks" width="100%"></a><br>
-  <sub>CUE-Mem construction and evaluation. <a href="https://reichenbach1854-hash.github.io/CUE-Mem/">Explore image, audio, and QA examples in the interactive demo →</a></sub>
+  <a href="https://anonymous.4open.science/w/CUE-MEM-925B/"><img src="assets/benchmark.png" alt="CUE-Mem: from multimodal user histories and implicit cues to four memory evaluation tasks" width="100%"></a><br>
+  <sub>CUE-Mem construction and evaluation. <a href="https://anonymous.4open.science/w/CUE-MEM-925B/">Explore image, audio, and QA examples in the interactive demo →</a></sub>
 </p>
 
 ## Overview
@@ -48,17 +38,17 @@ CUE-Mem evaluates how agents retain and use user information from multimodal con
 | 🎯 **Personalized Recommendation** | Information needed for a new recommendation |
 | 🛑 **Answer Refusal** | Whether the history provides enough evidence to answer |
 
-The repository includes **data-construction scripts**, **RQ1–RQ3 evaluation pipelines**, and **interactive demos**. The dataset is available on [Hugging Face](https://huggingface.co/datasets/Kkryptonite/CUE-Mem).
+The repository includes **data-construction scripts**, **RQ1–RQ3 evaluation pipelines**, and **interactive demos**. The dataset is available on [Hugging Face](__ANON_DATASET_URL__).
 
 ## Getting started
 
 ### 1. Browse the demo
 
-Explore the [online demo](https://reichenbach1854-hash.github.io/CUE-Mem/), or run it locally:
+Explore the [online demo](https://anonymous.4open.science/w/CUE-MEM-925B/), or run it locally:
 
 ```bash
-git clone https://github.com/yulinlp/CUE-MEM.git
-cd CUE-MEM
+# Extract the anonymous code archive, then enter its root directory.
+cd CUE-Mem-anonymous
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
@@ -82,7 +72,7 @@ For GPU experiments, install PyTorch for your CUDA version. Install the packages
 
 ```bash
 python -m pip install huggingface_hub
-hf download Kkryptonite/CUE-Mem --repo-type dataset --local-dir benchmark-data
+hf download __ANON_DATASET_ID__ --repo-type dataset --local-dir benchmark-data
 
 python -m scripts.prepare_dataset \
   --dataset-root benchmark-data \
@@ -223,20 +213,10 @@ Open http://127.0.0.1:8765. Participant submissions are saved to `workdir/human-
 
 ## Citation
 
-```bibtex
-@misc{hu2026cuemem,
-  title = {CUE-Mem: Benchmarking Long-Term User Memory via Implicit Cues in Multimodal Conversations},
-  author = {Hu, Yulin and Zhao, Yanyan and Long, Zimo and Fu, Xing and Ji, Mengtong and Zhao, Weixiang and Hou, Yutai and Wang, Qianchao and Tu, Dandan},
-  year = {2026},
-  eprint = {2609.32574},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  url = {https://arxiv.org/abs/2609.32574}
-}
-```
+Author and publication details are withheld for anonymous peer review.
 
-## Acknowledgments and reuse
+## Third-party components
 
-Thanks to our collaborators for the [original implementation and demo](https://github.com/reichenbach1854-hash/CUE-Mem), and to the authors of the memory systems and model backends used in our experiments.
+The experiment pipelines use external memory systems and model backends. Their existing notices, references, and licenses remain applicable.
 
-Dataset terms are available on [Hugging Face](https://huggingface.co/datasets/Kkryptonite/CUE-Mem).
+Dataset licensing is documented separately with the review dataset.

@@ -1,15 +1,18 @@
-# Release validation
+# Review artifact validation
 
-The repository cleanup was checked locally on 2026-09-26:
+The anonymous review package was checked locally:
 
-- Python syntax compilation for all files under `scripts/`.
-- Ten documented experiment, aggregation, QA-preparation, and human-demo entry points returned successful `--help` output.
-- Unit tests verified media-path conversion, annotation preservation, missing-media reporting, and rejection of invalid output/path traversal.
-- One public Hugging Face profile was downloaded and prepared; the RQ3 loader read 36 sessions and 128 QAs from it. Only the JSON was downloaded for this check, so missing media were correctly reported.
-- The static demo's HTML, JavaScript, CSS, five JSON files, and 60 referenced media URLs returned HTTP 200 locally. Three referenced audio files missing from the imported repository were restored from the original project.
-- JavaScript syntax and repository diff whitespace checks passed.
+- All 140 Python files parsed successfully.
+- Both existing dataset-preparation tests passed, covering annotation preservation, media-path resolution, missing-media reporting, and path traversal rejection.
+- The dataset-preparation command returned successful `--help` output.
+- The static demo's 69 referenced resources, including 60 media files, returned HTTP 200 locally.
+- Image and audio construction flows, QA answer expansion, all three research-question tabs, and the language switch were exercised in a browser. No browser warnings or errors were observed during those checks.
+- JavaScript and shell syntax checks passed.
+- The research scripts and demo data/media content were retained. The overview diagram's EXIF/XMP metadata was removed without changing its compressed pixel data.
 
-These checks do not reproduce paper scores. Full inference, external memory backends, GPU embedding, provider credentials, and complete media downloads were not exercised. CLI checks used the existing research environment, not a fresh dependency installation.
+One test expectation was normalized to the canonical path so that macOS temporary-directory symlinks do not cause a false failure. The data-preparation implementation was not changed.
+
+These checks do not reproduce paper scores. Full inference, external memory backends, GPU embedding, provider credentials, and the full benchmark dataset were not exercised. Anonymous resource destinations must be configured and checked on the final hosting service before submission.
 
 To run the local unit tests:
 

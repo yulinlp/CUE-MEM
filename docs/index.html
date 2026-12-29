@@ -14,7 +14,7 @@
     <div class="site-shell">
       <header class="hero">
         <nav class="topbar" aria-label="主导航">
-          <a class="brand" href="/">
+          <a class="brand" href="./">
             <span class="brand-mark">C</span>
             <span>
               <strong>CUE-Mem</strong>
@@ -41,10 +41,10 @@
               <div class="benchmark-stat"><strong>496</strong><span data-i18n="images">images</span></div>
               <div class="benchmark-stat"><strong>2,228</strong><span data-i18n="audioClips">audio clips</span></div>
             </div>
-            <div class="resource-links" aria-label="Project resources">
+            <div class="resource-links" id="review-resources" aria-label="Project resources">
               <span class="resource-link is-placeholder" data-i18n="paperSoon">Paper · coming soon</span>
-              <a class="resource-link" href="https://github.com/yulinlp/CUE-MEM" target="_blank" rel="noopener">GitHub ↗</a>
-              <a class="resource-link" href="https://huggingface.co/datasets/Kkryptonite/CUE-Mem" target="_blank" rel="noopener">Hugging Face ↗</a>
+              <a class="resource-link" data-review-resource="code" href="https://anonymous.4open.science/r/CUE-MEM-925B/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="resource-link" data-review-resource="dataset" href="#review-resources" aria-disabled="true" title="Anonymous dataset link pending">Hugging Face ↗</a>
             </div>
             <div class="page-nav" id="page-nav" role="navigation" aria-label="Demo sections">
               <a href="#construction" data-page="construction" data-i18n="navConstruction">01 · Data construction</a>
@@ -165,6 +165,7 @@
       </footer>
     </div>
 
+    <script src="./static/review-resources.js" defer></script>
     <script src="./static/app.js?v=github-pages-1" defer></script>
   </body>
 </html>
